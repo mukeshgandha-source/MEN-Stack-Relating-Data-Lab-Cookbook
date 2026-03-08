@@ -1,0 +1,7 @@
+<%- include('../partials/_navbar.ejs') %>
+<h1><%= foundUser.username %>'s Pantry</h1>
+<ul>
+  <% foundUser.pantry.forEach(item => { %>
+    <li><%= item.name %></li>
+  <% }) %>
+</ul>
