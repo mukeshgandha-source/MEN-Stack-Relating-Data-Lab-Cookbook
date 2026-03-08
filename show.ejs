@@ -1,7 +1,26 @@
-<%- include('../partials/_navbar.ejs') %>
-<h1><%= foundUser.username %>'s Pantry</h1>
-<ul>
-  <% foundUser.pantry.forEach(item => { %>
-    <li><%= item.name %></li>
-  <% }) %>
-</ul>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title><%= foundUser.username %>'s Pantry</title>
+</head>
+<body>
+    <%- include('../partials/_navbar.ejs') %>
+    
+    <h1><%= foundUser.username %>'s Pantry</h1>
+
+    <ul>
+        <% foundUser.pantry.forEach(item => { %>
+            <li>
+                <%= item.name %> </li>
+        <% }) %>
+    </ul>
+
+    <% if (foundUser.pantry.length === 0) { %>
+        <p>This user's pantry is currently empty.</p>
+    <% } %>
+
+    <br>
+    <a href="/users">Back to Community</a>
+</body>
+</html>

@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Add Food</title>
+</head>
+<body>
+    <%- include('../partials/_navbar.ejs') %>
+    <h1>New Food Item</h1>
+    <form action="/users/<%= user._id %>/foods" method="POST">
+        <label for="name">Food Name:</label>
+        <input type="text" name="name" id="name" required>
+        <button type="submit">Add to Pantry</button>
+    </form>
+</body>
+</html>
